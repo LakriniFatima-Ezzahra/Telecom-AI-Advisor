@@ -1,0 +1,74 @@
+/* Palette et mise en page */
+:root {
+  --encre: #193F39;
+  --turquoise: #00776e;
+  --menthe: #00685F;
+  --gris: #505D60;
+}
+header[data-testid=stHeader] {background: transparent; height: 2.4rem}
+.block-container {padding: 2.5rem 3vw 4rem; max-width: 1400px}
+[data-testid=stSidebarUserContent] {padding-top: .8rem}
+.brand {font-size: 18px; font-weight: 720; letter-spacing: -.55px}
+.brand b {
+  display: inline-block; padding: 8px 10px; margin-right: 7px;
+  background: var(--menthe); color: white; border-radius: 12px;
+}
+.filters {
+  margin: 20px 0 4px; font-size: 11px; color: var(--menthe);
+  font-weight: 700; letter-spacing: 1.7px;
+}
+[data-testid=stSidebar] button[kind=secondary] {background: #E6F7F1; color: #00675C}
+[data-testid=stSidebar] button[kind=secondary]:hover {border-color: var(--menthe)}
+/* Bandeau avec des courbes générées par app.py */
+.hero {
+  background: url("data:image/svg+xml;base64,WAVES") right center / 40% 100% no-repeat,
+              linear-gradient(112deg,#D5F6EA 15%,#E0F3F1 55%,#E6DBFC);
+  border-radius: 20px; padding: 25px 32px 29px; margin-bottom: 16px; color: #354F4C; font-size: 14px;
+  background-blend-mode: multiply, normal;
+  box-shadow: 0 8px 22px #4565590d;
+}
+.hero small {font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: var(--menthe)}
+.hero div {
+  font-size: clamp(26px,2.65vw,39px); font-weight: 740;
+  letter-spacing: -1.55px; line-height: 1.5; color: var(--encre); margin: 3px 0;
+}
+button[kind=primaryFormSubmit] {background: var(--turquoise); font-weight: 650}
+[data-testid=stMain] button[kind=secondary] {background: white; border: 1px solid #d5e2eb}
+[data-testid=stMain] button[kind=secondary]:hover {color: var(--turquoise); border-color: var(--turquoise)}
+.results {font-size: 24px; font-weight: 720; letter-spacing: -.7px; margin: 7px 0 -2px}
+.results b {
+  display: inline-block; vertical-align: middle; font-size: 14px; margin-left: 6px;
+  background: #cceee8; color: #075e57; padding: 2px 10px; border-radius: 18px;
+}
+/* Cartes opérateurs */
+[class*="st-key-card_"] {
+  --accent: #0867b4; --pastel: #eaf4ff;
+  background: white; border-top: 3px solid var(--accent);
+  border-radius: 16px; box-shadow: 0 5px 15px #1734540a;
+}
+[class*="st-key-card_orange"] {--accent: #b74700; --pastel: #fff2e6}
+[class*="st-key-card_inwi"] {--accent: #7638ae; --pastel: #f6eeff}
+.operator {font-weight: 700; font-size: 15px}
+.operator i {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin: 0 9px 0 3px; background: var(--accent); box-shadow: 0 0 0 4px var(--pastel);
+}
+.operator span {
+  float: right; font-weight: 550; font-size: 12px; color: var(--gris);
+  background: #f1f5f9; padding: 3px 9px; border-radius: 15px;
+}
+.name {font-size: 18px; font-weight: 640; letter-spacing: -.5px; margin-top: 19px}
+.price {font-size: 34px; font-weight: 730; letter-spacing: -1.25px; margin: 3px 0 8px}
+.price small {font-size: 13px; letter-spacing: 0; color: var(--gris); font-weight: 500}
+.detail {font-size: 14px; line-height: 1.5; color: var(--gris); min-height: 84px}
+[data-testid=stMain] [class*="st-key-card_"] button[kind=secondary] {
+  color: var(--accent); background: var(--pastel); border-color: transparent;
+}
+[data-testid=stMain] [class*="st-key-card_"] button:hover {box-shadow: inset 0 0 0 1px var(--accent)}
+[data-testid=stMain] details {background: white}
+@media(max-width:1150px) {
+  .hero {background: linear-gradient(110deg,#D5F6EA,#E6DBFC)}
+  .detail {min-height: 0}
+  .operator span {float: none; display: block; width: fit-content; margin-top: 6px}
+  .block-container {padding-top: 4rem}
+}
